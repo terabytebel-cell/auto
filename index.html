@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автошкола «Авто+» — Белогорск | Центр подготовки водителей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container top-bar-flex">
+            <span>г. Белогорск, ул. Кирова, 85, ТЦ «Времена года» (цокольный этаж) • Пн–Пт 09:00–20:00, Сб–Вс 11:00–17:00</span>
+            <div class="top-bar-actions">
+                <a href="docs/dogovor_avtoplus.doc" download class="btn-top-doc">📄 Скачать договор</a>
+                <a href="docs/pdd_2024.pdf" target="_blank" rel="noopener" class="btn-top-doc">📕 Скачать ПДД 2024</a>
+                <button class="btn-eye" id="eyeBtn" onclick="toggleEye()">👁 Версия для слабовидящих</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-flex">
+            <a href="#" class="logo">
+                <div class="logo-box" id="logoSignBox">
+                    <svg width="46" height="42" viewBox="0 0 48 44" fill="none" xmlns="http://w3.org" style="overflow: visible;">
+                        <path d="M21.4 3.5C22.55 1.5 25.45 1.5 26.6 3.5L44.8 35C45.95 37 44.5 39.5 42.2 39.5H5.8C3.5 39.5 2.05 37 3.2 35L21.4 3.5Z" fill="#FFFFFF" stroke="#EF4444" stroke-width="4.5" stroke-linejoin="round"/>
+                        <text id="letterU" x="24" y="32" text-anchor="middle" fill="#0F172A" font-family="Arial, sans-serif" font-weight="900" font-size="21" style="transform-origin: 24px 25px;">У</text>
+                        <text id="signSpark" x="24" y="3.5" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" style="opacity: 0; pointer-events: none; filter: drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 6px #38BDF8);">✦</text>
+                    </svg>
+                    <div id="snowParticles" style="position: absolute; inset: 0; pointer-events: none; overflow: visible;"></div>
+                </div>
+                <div class="logo-text">
+                    <strong>АВТОШКОЛА «АВТО+»</strong>
+                    <span>Центр подготовки водителей • с 2011 года</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#prices">Цены</a>
+                <a href="#about">О школе</a>
+                <a href="#svedeniya">Сведения</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-left-col">
+                <div>
+                    <h1>Обучение вождению <span>нового поколения</span> на все категории</h1>
+                    <p class="hero-desc" style="margin-bottom: 10px;">
+                        Проводим профессиональную подготовку и переподготовку водителей по программам:
+                    </p>
+                    <ul class="hero-program-list">
+                        <li>Категория «В» — Легковой автомобиль <span>(3 мес.)</span></li>
+                        <li>Переподготовка с категории «С» на «В» <span>(3 мес.)</span></li>
+                        <li>Категория «А» и «А1» — Мотоциклы и квадроцилы <span>(3 мес.)</span></li>
+                        <li>Категория «А» — Переподготовка</li>
+                    </ul>
+                    <p class="hero-desc" style="font-size: 14.5px; margin-bottom: 16px;">
+                        Честные экзамены, опытные инструкторы, рассрочка платежа и никаких наличных доплат за бензин.
+                    </p>
+                </div>
+                <div class="kpi-grid">
+                    <div class="kpi-item"><strong>С 2011 г.</strong><span>опыт работы в Белогорске</span></div>
+                    <div class="kpi-item"><strong>&gt; 50%</strong><span>сдают экзамен с 1-го раза</span></div>
+                    <div class="kpi-item"><strong>0 ₽</strong><span>скрытых доплат за бензин</span></div>
+                </div>
+            </div>
+
+            <div class="hero-right-col">
+                <div class="calc-box">
+                    <div>
+                        <h3>Калькулятор обучения (цены 2026)</h3>
+                        <p>Выберите категорию и удобный вариант оплаты</p>
+                        <label class="field-label">Категория прав</label>
+                        <select class="select-dark" id="catSelect" onchange="recalc()">
+                            <option value="60000" data-name="Категория «В» (3 мес.)">Категория «В» — Легковой авто (3 мес.)</option>
+                            <option value="47000" data-name="Переподготовка с «С» на «В» (3 мес.)">С категории «С» на «В» (3 мес.)</option>
+                            <option value="35000" data-name="Категория «А» и «А1» (3 мес.)">Категория «А» и «А1» — Мото/Квадро (3 мес.)</option>
+                            <option value="27000" data-name="Категория «А» (переподготовка)">Категория «А» (переподготовка)</option>
+                        </select>
+                        <label class="field-label">Способ оплаты</label>
+                        <div class="pay-modes">
+                            <button type="button" class="pay-btn active" id="payFull" onclick="setPay(1)">Полная оплата</button>
+                            <button type="button" class="pay-btn" id="payPart" onclick="setPay(3)">Рассрочка (3 платежа)</button>
+                        </div>
+                        <div class="total-panel">
+                            <span id="payLabel">Итого за курс:</span>
+                            <strong id="paySum">60 000 ₽</strong>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="btn-gold" onclick="openModalFromCalc()">Записаться на выбранный курс</button>
+                        <div class="status-pill" style="display: flex; width: 100%; margin-top: 14px; margin-bottom: 0; justify-content: center;">
+                            ⚡ Набор групп каждый месяц • Белогорск
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section section-dark" id="prices">
+        <div class="container">
+            <div class="sec-title">
+                <h2>Цены</h2>
+                <p>Действует система поэтапной оплаты и специальные предложения</p>
+            </div>
+            <div class="grid-4">
+                <div class="tariff-card hit">
+                    <div class="card-top-row">
+                        <span class="ribbon-hit">Хит продаж</span>
+                        <span class="tag-cat">Категория B</span>
+                    </div>
+                    <h3>Легковой автомобиль</h3>
+                    <div class="tariff-price">60 000 ₽</div>
+                    <p>Срок обучения: 3 месяца. Полный курс теории и практики без доплат за бензин.</p>
+                    <div class="pop-box">
+                        <div class="pop-head"><span>Выбирают ученики:</span><strong>68%</strong></div>
+                        <div class="pop-track"><div class="pop-fill" style="width: 68%;"></div></div>
+                    </div>
+                    <button class="btn-gold" onclick="openModal('Категория «В» — 60 000 ₽')">Записаться</button>
+                </div>
+                <div class="tariff-card hit">
+                    <div class="card-top-row">
+                        <span class="ribbon-hit">Хит продаж</span>
+                        <span class="tag-cat">Категория C → B</span>
+                    </div>
+                    <h3>С категории «С» на «В»</h3>
+                    <div class="tariff-price">47 000 ₽</div>
+                    <p>Срок обучения: 3 месяца. Для водителей, уже имеющих открытую категорию «C».</p>
+                    <div class="pop-box">
+                        <div class="pop-head"><span>Выбирают ученики:</span><strong>18%</strong></div>
+                        <div class="pop-track"><div class="pop-fill" style="width: 18%;"></div></div>
+                    </div>
+                    <button class="btn-gold" onclick="openModal('С категории «С» на «В» — 47 000 ₽')">Записаться</button>
+                </div>
+                <div class="tariff-card">
+                    <span class="tag-cat">Мото • Категория A / A1</span>
+                    <h3>Мотоциклы и снегоходы</h3>
+                    <div class="tariff-price">35 000 ₽</div>
+                    <p>Срок обучения: 3 месяца. Мотоциклы (кат. A), квадроциклы и снегоходы (кат. A1).</p>
+                    <div class="pop-box">
+                        <div class="pop-head"><span>Выбирают ученики:</span><strong>9%</strong></div>
+                        <div class="pop-track"><div class="pop-fill" style="width: 9%;"></div></div>
+                    </div>
+                    <button class="btn-outline" onclick="openModal('Категория «А» и «А1» — 35 000 ₽')">Записаться</button>
+                </div>
+                <div class="tariff-card">
+                    <span class="tag-cat">Переподготовка • Кат. A</span>
+                    <h3>Категория «А»</h3>
+                    <div class="tariff-price">27 000 ₽</div>
+                    <p>Переподготовка на право управления мотоциклом при наличии водительских прав.</p>
+                    <div class="pop-box">
+                        <div class="pop-head"><span>Выбирают ученики:</span><strong>5%</strong></div>
+                        <div class="pop-track"><div class="pop-fill" style="width: 5%;"></div></div>
+                    </div>
+                    <button class="btn-outline" onclick="openModal('Категория «А» (переподготовка) — 27 000 ₽')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <div class="sec-title">
+                <h2>О школе</h2>
+                <p>Информация об учебном центре и документах для поступления</p>
+            </div>
+            <div class="grid-2">
+                <div class="panel">
+                    <h3>Об автошколе «Авто+»</h3>
+                    <p style="color: #94a3b8; margin-bottom: 14px;">
+                        ЧУ ПО «Учебно-производственный центр Авто плюс» работает в Белогорске с 2011 года и входит в число ведущих автошкол города.
+                    </p>
+                    <ul class="list-check">
+                        <li>Обучаем на все категории: A, A1, B, C, D, E, квадроциклы и снегоходы.</li>
+                        <li>Более 50% инструкторов автошкол Благовещенска обучались на наших курсах подготовки преподавателей и инструкторов.</li>
+                        <li>Честные экзамены и подготовка уверенных, безопасных водителей.</li>
+                        <li>Поэтапная оплата и отсутствие каких-либо наличных доплат за бензин.</li>
+                    </ul>
+                </div>
+
+                <div class="panel" id="docs">
+                    <h3>Необходимые документы</h3>
+                    <p style="font-weight: 700; color: #ffffff; margin-bottom: 6px;">Для поступления в автошколу:</p>
+                    <ul class="list-check" style="margin-bottom: 14px;">
+                        <li>Паспорт (оригинал)</li>
+                        <li>Медицинская комиссия (справка формы № 003-В/у)</li>
+                        <li>1 (одна) фотография</li>
+                        <li>Заключить договор и оплатить обучение согласно договору</li>
+                    </ul>
+                    <p style="font-weight: 700; color: #ffffff; margin-bottom: 6px;">Выдаются после окончания обучения:</p>
+                    <ul class="list-check">
+                        <li>Свидетельство о профессии водителя (часы теории и вождения)</li>
+                        <li>Экзаменационные листы для сдачи экзамена в ГИБДД</li>
+                        <li>Медицинская справка, предоставленная ранее в автошколу</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section section-dark" id="svedeniya">
+        <div class="container">
+            <div class="sec-title">
+                <h2>Сведения об образовательной организации</h2>
+                <p>Нажмите на любой раздел, чтобы просмотреть официальную информацию поверх страницы</p>
+            </div>
+            <div class="sved-grid">
+                <a href="javascript:void(0)" onclick="openSved(1)" class="sved-item">01. Основные сведения</a>
+                <a href="javascript:void(0)" onclick="openSved(2)" class="sved-item">02. Структура и органы управления</a>
+                <a href="javascript:void(0)" onclick="openSved(3)" class="sved-item">03. Документы</a>
+                <a href="javascript:void(0)" onclick="openSved(4)" class="sved-item">04. Образование</a>
+                <a href="javascript:void(0)" onclick="openSved(5)" class="sved-item">05. Руководство. Педагогический состав</a>
+                <a href="javascript:void(0)" onclick="openSved(6)" class="sved-item">06. Материально-техническое обеспечение</a>
+                <a href="javascript:void(0)" onclick="openSved(7)" class="sved-item">07. Стипендии и меры поддержки</a>
+                <a href="javascript:void(0)" onclick="openSved(8)" class="sved-item">08. Образовательные стандарты</a>
+                <a href="javascript:void(0)" onclick="openSved(9)" class="sved-item">09. Платные образовательные услуги</a>
+                <a href="javascript:void(0)" onclick="openSved(10)" class="sved-item">10. Финансово-хозяйственная деятельность</a>
+                <a href="javascript:void(0)" onclick="openSved(11)" class="sved-item">11. Вакантные места для приема</a>
+                <a href="javascript:void(0)" onclick="openSved(12)" class="sved-item">12. Доступная среда</a>
+                <a href="javascript:void(0)" onclick="openSved(13)" class="sved-item">13. Международное сотрудничество</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contacts">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>АВТОШКОЛА «АВТО+»</h4>
+                    <p style="margin-bottom: 8px;">Частное учреждение профессионального образования «Учебно-производственный центр Авто плюс».</p>
+                    <p style="color: #ffffff;">Руководитель: Будлов Роман Александрович</p>
+                </div>
+                <div>
+                    <h4>Контакты и режим работы</h4>
+                    <p style="margin-bottom: 6px;"><strong style="color:#ffffff;">Адрес:</strong> 676850, Амурская обл., г. Белогорск, ул. Кирова, 85, ТЦ «Времена года» (цокольный этаж)</p>
+                    <p style="margin-bottom: 6px;"><strong style="color:#ffffff;">Телефон (МТС):</strong> <a href="tel:+79146086333">+7 (914) 608-63-33</a></p>
+                    <p style="margin-bottom: 6px;"><strong style="color:#ffffff;">E-mail:</strong> <a href="mailto:grom6078@yandex.ru">grom6078@yandex.ru</a></p>
+                    <p><strong style="color:#ffffff;">График:</strong> Будни 09:00–20:00, Выходные 11:00–17:00 (запись Пн–Пт 14:00–19:00)</p>
+                </div>
+                <div>
+                    <h4>Документы и ссылки</h4>
+                    <p style="margin-bottom: 6px;"><a href="docs/dogovor_avtoplus.doc" download>📄 Скачать договор (.doc)</a></p>
+                    <p style="margin-bottom: 10px;"><a href="docs/pdd_2024.pdf" target="_blank" rel="noopener">📕 Открыть / скачать ПДД 2024 (.pdf)</a></p>
+                    <p style="margin-bottom: 6px;"><a href="https://edu.gov.ru" target="_blank" rel="noopener">Министерство просвещения РФ</a></p>
+                    <p style="margin-bottom: 6px;"><a href="https://minobrnauki.gov.ru" target="_blank" rel="noopener">Минобрнауки России</a></p>
+                    <p><a href="https://youtu.be" target="_blank" rel="noopener">Видеообзор автошколы на YouTube</a></p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(148,163,184,0.16); padding-top: 16px; text-align: center; font-size: 12.5px;">
+                © 2012–2026 Автошкола «Авто+» (avtoplus28.ru). Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="enrollModal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-card">
+            <button class="close-x" onclick="closeModal()">✕</button>
+            <h3 style="margin-bottom: 6px; color: #ffffff;">Запись в автошколу «Авто+»</h3>
+            <p id="modalCourse" style="color: #22d3ee; font-size: 13.5px; font-weight: 700; margin-bottom: 16px;"></p>
+            <form onsubmit="submitEnroll(event)">
+                <input type="text" class="input-dark" id="userName" placeholder="Ваше имя" required>
+                <input type="tel" class="input-dark" id="userPhone" placeholder="+7 (914) 000-00-00" required>
+                <button type="submit" class="btn-gold">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="successModal" onclick="if(event.target===this) closeSuccess()">
+        <div class="modal-card" style="text-align: center; border-color: #22d3ee;">
+            <button class="close-x" onclick="closeSuccess()">✕</button>
+            <div style="width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%; background: rgba(34, 211, 238, 0.15); border: 2px solid #22d3ee; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #22d3ee; box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);">✓</div>
+            <h3 style="color: #ffffff; margin-bottom: 8px; font-size: 20px;">Заявка отправлена!</h3>
+            <p id="successText" style="color: #cbd5e1; font-size: 14px; line-height: 1.55; margin-bottom: 20px;"></p>
+            <button type="button" class="btn-gold" onclick="closeSuccess()">Отлично</button>
+        </div>
+    </div>
+
+    <div class="modal" id="svedModal" onclick="if(event.target===this) closeSved()">
+        <div class="modal-card modal-wide">
+            <button class="close-x" onclick="closeSved()">✕</button>
+            <h3 id="svedTitle" style="color: #22d3ee; font-size: 20px; margin-bottom: 14px; padding-right: 32px;"></h3>
+            <div id="svedContent" class="sved-modal-body"></div>
+            <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, 0.15); text-align: right;">
+                <button type="button" class="btn-close-modal" onclick="closeSved()">
+                    <span>✕</span>
+                    <span>Закрыть окно</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var payParts = 1;
+        function setPay(parts) {
+            payParts = parts;
+            document.getElementById('payFull').classList.toggle('active', parts === 1);
+            document.getElementById('payPart').classList.toggle('active', parts === 3);
+            recalc();
+        }
+        function recalc() {
+            var sel = document.getElementById('catSelect');
+            var total = parseInt(sel.value, 10);
+            var label = document.getElementById('payLabel');
+            var sum = document.getElementById('paySum');
+            if (payParts === 1) {
+                label.textContent = 'Итого за курс:';
+                sum.textContent = total.toLocaleString('ru-RU') + ' ₽';
+            } else {
+                label.textContent = 'Платеж в месяц (×3):';
+                sum.textContent = Math.round(total / 3).toLocaleString('ru-RU') + ' ₽';
+            }
+        }
+        function openModal(courseName) {
+            document.getElementById('modalCourse').textContent = courseName;
+            document.getElementById('enrollModal').classList.add('active');
+        }
+        function openModalFromCalc() {
+            var sel = document.getElementById('catSelect');
+            var opt = sel.options[sel.selectedIndex];
+            var mode = payParts === 1 ? 'Полная оплата' : 'Рассрочка 3 платежа';
+            openModal(opt.getAttribute('data-name') + ' (' + mode + ')');
+        }
+        function closeModal() {
+            document.getElementById('enrollModal').classList.remove('active');
+        }
+        function closeSuccess() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        function submitEnroll(e) {
+            e.preventDefault();
+            var form = e.target;
+            var btn = form.querySelector('button[type="submit"]');
+            var oldText = btn.textContent;
+            var nameVal = document.getElementById('userName').value;
+            var phoneVal = document.getElementById('userPhone').value;
+            var courseVal = document.getElementById('modalCourse').textContent;
+
+            btn.disabled = true;
+            btn.textContent = 'Отправка заявки...';
+
+            fetch('send.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    course: courseVal,
+                    name: nameVal,
+                    phone: phoneVal
+                })
+            })
+            .then(function(response) {
+                if (!response.ok) throw new Error('Ошибка сервера');
+                return response.json();
+            })
+            .then(function(data) {
+                if (data.status !== 'ok') throw new Error(data.message || 'Ошибка');
+                closeModal();
+                form.reset();
+                document.getElementById('successText').textContent = 'Спасибо, ' + nameVal + '! Ваша заявка на курс «' + courseVal + '» принята. Администратор автошколы «Авто+» скоро свяжется с вами.';
+                document.getElementById('successModal').classList.add('active');
+            })
+            .catch(function(error) {
+                closeModal();
+                document.getElementById('successText').textContent = 'Не удалось отправить заявку автоматически. Пожалуйста, позвоните нам напрямую: +7 (914) 608-63-33.';
+                document.getElementById('successModal').classList.add('active');
+            })
+            .finally(function() {
+                btn.disabled = false;
+                btn.textContent = oldText;
+            });
+        }
+
+        function toggleEye() {
+            document.body.classList.toggle('special-mode');
+            document.getElementById('eyeBtn').textContent = document.body.classList.contains('special-mode')
+                ? '👁 Обычная версия сайта'
+                : '👁 Версия для слабовидящих';
+        }
+
+        var icoPdf = "<svg class='pdf-icon-svg' viewBox='0 0 24 24' fill='none' xmlns='http://w3.org'><path d='M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2Z' fill='#DC2626'/><path d='M14 2V8H20' fill='#991B1B'/><text x='12' y='17.5' text-anchor='middle' fill='#FFFFFF' font-family='Arial, sans-serif' font-weight='900' font-size='6.5'>PDF</text></svg>";
+        function pdfBtn(path, name) {
+            return "<a href='" + path + "' target='_blank' rel='noopener' class='btn-gold'>" + icoPdf + "<span>" + name + "</span></a>";
+        }
+
+        var svedData = {
+            1: {
+                title: "01. Основные сведения",
+                html: "<div class='pdf-list' style='margin-bottom: 18px;'>" + pdfBtn("docs/1_osn_sved/osn_sved.pdf", "Основные сведения") + "</div><p><strong>Полное наименование:</strong> Частное учреждение профессионального образования «Учебно-производственный центр Авто плюс» (ЧУ ПО «УПЦ Авто плюс»).</p><p><strong>Дата создания:</strong> 2011 год.</p><p><strong>Единственный учредитель:</strong> Будлов Роман Александрович.</p><p><strong>Юридический адрес:</strong> 676850, Амурская область, г. Белогорск, ул. Набережная, 103.</p><p><strong>Фактический адрес:</strong> 676850, Амурская область, г. Белогорск, ул. Кирова, 85 (ТЦ «Времена года», цокольный этаж).</p><p><strong>График работы:</strong> Ежедневно с 8:30 до 20:00.</p><p><strong>Тел.:</strong> 8-914-608-63-33 | <strong>Адрес электронной почты:</strong> grom6078@yandex.ru</p>"
+            },
+            2: {
+                title: "02. Структура и органы управления",
+                html: "<div class='pdf-list' style='margin-bottom: 18px;'>" + pdfBtn("docs/2_struktura/Struktura_i_organi_upr_obr_org.pdf", "Структура и органы управления") + "</div><p>Управление образовательной организацией осуществляется в соответствии с законодательством Российской Федерации и Уставом учреждения.</p><p><strong>Единоличный исполнительный орган:</strong> Директор — Будлов Роман Александрович.</p><p><strong>Коллегиальные органы управления:</strong> Общее собрание работников, Педагогический совет.</p>"
+            },
+            3: {
+                title: "03. Документы",
+                html: "<div class='doc-group-title'>Образование</div><div class='pdf-list'>" +
+                    pdfBtn("docs/3_dokumenty/pravila_vnutr_rasporyadka.pdf", "Правила внутреннего распорядка") +
+                    "</div><div class='doc-group-title'>Предписания органов, осуществляющих государственный контроль</div><div class='pdf-list'>" +
+                    pdfBtn("docs/3_dokumenty/predpisanie.pdf", "Предписание") +
+                    pdfBtn("docs/3_dokumenty/otchet_predpisanie.pdf", "Отчёт об исполнении предписания АВТО ПЛЮС") +
+                    "</div><div class='doc-group-title'>Самообследование 2024</div><div class='pdf-list'>" +
+                    pdfBtn("docs/3_dokumenty/akt_2024.pdf", "Акт") +
+                    pdfBtn("docs/3_dokumenty/otchet_samoobsledovanie_2024.pdf", "Отчет о результатах самообследования 2024г") +
+                    pdfBtn("docs/3_dokumenty/zaklyuchenie_2024.pdf", "Заключение 2024г") +
+                    "</div><div class='doc-group-title'>Локальные нормативные акты</div><div class='pdf-list'>" +
+                    pdfBtn("docs/3_dokumenty/1_licenziya.pdf", "1 Лицензия") +
+                    pdfBtn("docs/3_dokumenty/2_obrazec_svidetelstva.pdf", "2 Образец свидетельства") +
+                    pdfBtn("docs/3_dokumenty/3_polozhenie_pdn.pdf", "3 Положение о защите персональных данных") +
+                    pdfBtn("docs/3_dokumenty/4_konfliktnaya_komissiya.pdf", "4 Положение о конфликтной комиссии") +
+                    pdfBtn("docs/3_dokumenty/5_prof_etika.pdf", "5 Положение о нормах профессиональной этики педагогических работников") +
+                    pdfBtn("docs/3_dokumenty/6_ped_sovet.pdf", "6 Положение о педагогическом совете") +
+                    pdfBtn("docs/3_dokumenty/7_poryadok_zapolneniya_svid.pdf", "7 Положение о порядке заполнения, выдачи и хранения свидетельств о профессии водитель") +
+                    pdfBtn("docs/3_dokumenty/8_poryadok_samoobsledovaniya.pdf", "8 Положение о порядке организации и проведении самообследования") +
+                    pdfBtn("docs/3_dokumenty/9_vozniknovenie_otnosheniy.pdf", "9 Положение о порядке оформления возникновения, приостановлении и прекращении образовательных отношений") +
+                    pdfBtn("docs/3_dokumenty/10_priem_perevod.pdf", "10 Положение о порядке приема, перевода, выпуска, отчисления и восстановления обучающихся") +
+                    pdfBtn("docs/3_dokumenty/11_realizaciya_proc.pdf", "11 Положение о порядке реализации образовательного процесса") +
+                    pdfBtn("docs/3_dokumenty/12_attestaciya.pdf", "12 Положение о проведении промежуточной и итоговой аттестации обучающихся") +
+                    pdfBtn("docs/3_dokumenty/13_tekushiy_kontrol.pdf", "13 Положение о проведении текущего контроля успеваемости обучающихся") +
+                    pdfBtn("docs/3_dokumenty/14_razmeshenie_internet.pdf", "14 Положение о размещении в информационно-телекоммуникационной сети интернет, обновлении информации") +
+                    pdfBtn("docs/3_dokumenty/15_rezhim_zanyatiy.pdf", "15 Положение о режиме занятий обучающихся") +
+                    pdfBtn("docs/3_dokumenty/16_formy_kontrolya.pdf", "16 Положение о формах, периодичности, порядке текущего контроля успеваемости") +
+                    pdfBtn("docs/3_dokumenty/17_hranenie_info.pdf", "17 Положение о хранении информации и результатах освоения обучающимися образовательных программ") +
+                    pdfBtn("docs/3_dokumenty/18_ind_uchet.pdf", "18 Положение об индивидуальном учете результатов освоения обучающимися образовательных программ") +
+                    pdfBtn("docs/3_dokumenty/19_ekzam_komissiya.pdf", "19 Положение об экзаменационной комиссии по проведении промежуточной и итоговой аттестации обучающихся") +
+                    pdfBtn("docs/3_dokumenty/20_obrazec_blanka.pdf", "20 ПОЛОЖЕНИЕ утверждающее образец бланка свидетельства о профессии водителя") +
+                    pdfBtn("docs/3_dokumenty/21_poryadok_polzovaniya.pdf", "21 Порядок бесплатного пользования образовательными методическими и научными услугами педагогическими работниками") +
+                    pdfBtn("docs/3_dokumenty/22_spravka_ob_obuchenii.pdf", "22 Порядок утверждающий форму (образец) правила выдачи и заполнения бланка справки об обучении или периоде обучения") +
+                    pdfBtn("docs/3_dokumenty/23_pravila_priema.pdf", "23 Правила приёма на обучение") +
+                    "</div>"
+            },
+            4: {
+                title: "04. Образование",
+                html: "<p><strong>Уровень образования:</strong> Профессиональное обучение. <strong>Форма:</strong> Очная. <strong>Язык:</strong> Русский.</p>" +
+                    "<div class='doc-group-title'>Категория А</div><div class='pdf-list'>" +
+                    pdfBtn("docs/4_obrazovanie/a_1_titulnik.pdf", "1 А Подписанный титульник") +
+                    pdfBtn("docs/4_obrazovanie/a_2.pdf", "2 Категория А (1)") +
+                    pdfBtn("docs/4_obrazovanie/a_3.pdf", "3 Категория А (2)") +
+                    pdfBtn("docs/4_obrazovanie/a_4.pdf", "4 Категория А (3)") +
+                    "</div><div class='doc-group-title'>Категория А1</div><div class='pdf-list'>" +
+                    pdfBtn("docs/4_obrazovanie/a1_1.pdf", "1 А1 (1)") +
+                    pdfBtn("docs/4_obrazovanie/a1_2.pdf", "2 А1 (2)") +
+                    pdfBtn("docs/4_obrazovanie/a1_3.pdf", "3 А1 (3)") +
+pdfBtn("docs/4_obrazovanie/a1_4_titulnik.pdf", "4 А1 Подписанный титульник") +
+"Категория В" +
+pdfBtn("docs/4_obrazovanie/b_1.pdf", "1 В (1)") +
+pdfBtn("docs/4_obrazovanie/b_2.pdf", "2 В (2)") +
+pdfBtn("docs/4_obrazovanie/b_3.pdf", "3 В (3)") +
+pdfBtn("docs/4_obrazovanie/b_4.pdf", "4 В (4)") +
+pdfBtn("docs/4_obrazovanie/b_5_titulnik.pdf", "5 В ПОДПИСАННЫЙ ТИТУЛЬНИК") +
+"Категория В для лиц не достигших 18 лет" +
+pdfBtn("docs/4_obrazovanie/b18_1.pdf", "1 1") +
+pdfBtn("docs/4_obrazovanie/b18_2.pdf", "2 2") +
+pdfBtn("docs/4_obrazovanie/b18_3.pdf", "3 3") +
+pdfBtn("docs/4_obrazovanie/b18_4.pdf", "4 4") +
+pdfBtn("docs/4_obrazovanie/b18_5_grafik.pdf", "5 Календарный учебный график категории А") +
+"Категория В для лиц с ограниченными возможностями здоровья" +
+pdfBtn("docs/4_obrazovanie/b_ovz_1.pdf", "1 1") +
+pdfBtn("docs/4_obrazovanie/b_ovz_2.pdf", "2 2") +
+pdfBtn("docs/4_obrazovanie/b_ovz_3.pdf", "3 3") +
+pdfBtn("docs/4_obrazovanie/b_ovz_4.pdf", "4 4") +
+pdfBtn("docs/4_obrazovanie/b_ovz_5_titulnik.pdf", "5 ПОДПИСАННЫЙ ТИТУЛЬНИК") +
+"Переподготовка с категории А, М на категорию В" +
+pdfBtn("docs/4_obrazovanie/am_to_b_1.pdf", "1 2") +
+pdfBtn("docs/4_obrazovanie/am_to_b_2.pdf", "2 2") +
+pdfBtn("docs/4_obrazovanie/am_to_b_3.pdf", "3 3") +
+pdfBtn("docs/4_obrazovanie/am_to_b_4_titulnik.pdf", "4 ПОДПИСАННЫЙ ТИТУЛЬНИК") +
+"Переподготовка с категории В на категорию А" +
+pdfBtn("docs/4_obrazovanie/b_to_a_1.pdf", "1 2") +
+pdfBtn("docs/4_obrazovanie/b_to_a_2.pdf", "2 2") +
+pdfBtn("docs/4_obrazovanie/b_to_a_3_titulnik.pdf", "3 С В на А ПОДПИСАННЫЙ ТИТУЛЬНИК") +
+"Переподготовка с категории С на категорию В" +
+pdfBtn("docs/4_obrazovanie/c_to_b_1.pdf", "1 2") +
+pdfBtn("docs/4_obrazovanie/c_to_b_2.pdf", "2 2") +
+pdfBtn("docs/4_obrazovanie/c_to_b_3_titulnik.pdf", "3 ПОДПИСАННЫЙ ТИТУЛЬНИК") +
+""
+},
+5: {
+title: "05. Руководство. Педагогический состав",
+html: "" + pdfBtn("docs/5_pedsostav/sostav_pedagog.pdf", "Педагогический состав") + "РуководствоФ.И.О.: Будлов Роман АлександровичДолжность: Генеральный директорКонтактный телефон: 8-914-608-63-33Адрес эл. почты: grom6078@yandex.ru"
+},
+6: { title: "06. Материально-техническое обеспечение", html: "• Оборудованные учебные классы для теоретических занятий (стенды, макеты, компьютерный класс).
+• Закрытая площадка (автодром) для отработки навыков вождения.
+• Собственный парк исправных учебных автомобилей и мототехники." },
+7: { title: "07. Стипендии и меры поддержки", html: "Выплата государственных академических и социальных стипендий не предусмотрена. Общежитие и интернат отсутствуют. Для обучающихся предусмотрена беспроцентная поэтапная оплата (рассрочка платежа)." },
+8: { title: "08. Образовательные стандарты", html: "Обучение ведется в строгом соответствии с Примерными программами профессионального обучения водителей транспортных средств соответствующих категорий, утвержденными Минпросвещения РФ." },
+9: { title: "09. Платные образовательные услуги", html: "Образовательные услуги оказываются на платной основе согласно договору об образовании. Никаких скрытых наличных доплат за топливо не взимается." },
+10: { title: "10. Финансово-хозяйственная деятельность", html: "Финансовое обеспечение образовательной деятельности осуществляется за счет средств от оказания платных образовательных услуг. Бюджетные ассигнования не привлекаются." },
+11: { title: "11. Вакантные места для приема", html: "Набор в учебные группы проводится ежемесячно. Количество вакантных мест по договорам об образовании не ограничено." },
+12: { title: "12. Доступная среда", html: "Обеспечен доступ в учебные помещения для лиц с ограниченными возможностями здоровья. На сайте работает версия для слабовидящих." },
+13: { title: "13. Международное сотрудничество", html: "Заключенных и планируемых к заключению договоров с иностранными и международными организациями не имеется." }
+};
+function openSved(id) {
+var item = svedData[id];
+if (!item) return;
+document.getElementById('svedTitle').textContent = item.title;
+document.getElementById('svedContent').innerHTML = item.html;
+document.getElementById('svedModal').classList.add('active');
+}
+function closeSved() { document.getElementById('svedModal').classList.remove('active'); }
+(function initLetterExplosion() {
+var letter = document.getElementById('letterU');
+var box = document.getElementById('snowParticles');
+if (!letter || !box) return;
+box.innerHTML = '';
+var shards = [];
+var count = 24;
+for (var i = 0; i < count; i++) {
+var p = document.createElement('span');
+var size = 4 + (i % 4);
+var isOrange = (i % 2 === 0);
+p.style.position = 'absolute'; p.style.left = '22px'; p.style.top = '23px';
+p.style.width = size + 'px'; p.style.height = size + 'px';
+p.style.background = isOrange ? '#f59e0b' : '#22d3ee';
+p.style.boxShadow = isOrange ? '0 0 8px #f59e0b' : '0 0 8px #22d3ee';
+p.style.borderRadius = (i % 3 === 0) ? '50%' : '1px';
+p.style.opacity = '0'; p.style.zIndex = '20';
+box.appendChild(p);
+var angle = (Math.PI * 2 / count) * i + ((i % 3) - 1) * 0.25;
+var dist = 28 + (i % 5) * 8;
+shards.push({
+el: p, outX: Math.round(Math.cos(angle) * dist), outY: Math.round(Math.sin(angle) * dist),
+rot: (isOrange ? 1 : -1) * (180 + i * 25), delay: (i % 6) * 45
+});
+}
+function runCycle() {
+letter.style.transition = 'opacity 0.2s ease, transform 0.25s ease';
+letter.style.opacity = '0'; letter.style.transform = 'scale(1.4)';
+for (var i = 0; i < shards.length; i++) {
+var s = shards[i];
+s.el.style.transition = 'none'; s.el.style.transform = 'translate(0px, 0px) rotate(0deg) scale(1)'; s.el.style.opacity = '1';
+void s.el.offsetWidth;
+s.el.style.transition = 'transform 0.65s ease-out, opacity 0.45s ease-in 0.2s';
+s.el.style.transform = 'translate(' + s.outX + 'px, ' + s.outY + 'px) rotate(' + s.rot + 'deg) scale(0.3)'; s.el.style.opacity = '0';
+}
+setTimeout(function() {
+letter.style.transition = 'none'; letter.style.transform = 'scale(0.05) rotate(-160deg)'; letter.style.opacity = '0';
+void letter.offsetWidth;
+letter.style.transition = 'transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease';
+letter.style.transform = 'scale(1) rotate(0deg)'; letter.style.opacity = '1';
+for (var i = 0; i < shards.length; i++) {
+(function(shard) {
+setTimeout(function() {
+shard.el.style.transition = 'none'; shard.el.style.transform = 'translate(0px, 0px) scale(0.4)'; shard.el.style.opacity = '0.95';
+void shard.el.offsetWidth;
+shard.el.style.transition = 'transform 0.55s ease-out, opacity 0.4s ease 0.15s';
+shard.el.style.transform = 'translate(' + Math.round(shard.outX * 0.55) + 'px, ' + Math.round(shard.outY * 0.55) + 'px) rotate(' + shard.rot + 'deg) scale(0.2)';
+shard.el.style.opacity = '0';
+}, shard.delay);
+})(shards[i]);
+}
+}, 2650);
+}
+setTimeout(function loop() { runCycle(); setTimeout(loop, 8500); }, 1500);
+})();
+(function initEdgeStarSpark() {
+var spark = document.getElementById('signSpark');
+if (!spark) return;
+var paths = [
+{ x1: 24, y1: 2.5, x2: 4, y2: 37.5 },
+{ x1: 24, y1: 2.5, x2: 44, y2: 37.5 },
+{ x1: 5.5, y1: 39.5, x2: 42.5, y2: 39.5 },
+{ x1: 44, y1: 37.5, x2: 24, y2: 2.5 },
+{ x1: 4, y1: 37.5, x2: 24, y2: 2.5 },
+{ x1: 42.5, y1: 39.5, x2: 5.5, y2: 39.5 }
+];
+var lastIdx = -1;
+function playNextSpark() {
+var idx;
+do { idx = Math.floor(Math.random() * paths.length); } while (idx === lastIdx);
+lastIdx = idx;
+var p = paths[idx];
+var duration = 1100;
+var startTime = null;
+function animate(time) {
+if (!startTime) startTime = time;
+var progress = Math.min((time - startTime) / duration, 1);
+var curX = p.x1 + (p.x2 - p.x1) * progress;
+var curY = p.y1 + (p.y2 - p.y1) * progress;
+var angle = progress * 180;
+var opacity = progress < 0.15 ? (progress / 0.15) : (progress > 0.85 ? ((1 - progress) / 0.15) : 1);
+spark.setAttribute('x', curX.toFixed(1));
+spark.setAttribute('y', curY.toFixed(1));
+spark.setAttribute('transform', 'rotate(' + angle.toFixed(0) + ' ' + curX.toFixed(1) + ' ' + curY.toFixed(1) + ')');
+spark.style.opacity = opacity.toFixed(2);
+if (progress < 1) { requestAnimationFrame(animate); } else { spark.style.opacity = '0'; setTimeout(playNextSpark, 2000); }
+}
+requestAnimationFrame(animate);
+}
+setTimeout(playNextSpark, 1000);
+})();
+  </script>
+
+</body>
+</html>
